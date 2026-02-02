@@ -8,6 +8,10 @@ const PORT = process.env.PORT || 3000;
 // Middleware
 app.use(express.json());
 
+// Routes
+const createTodoRoute = require('./routes/createTodo');
+app.use(createTodoRoute(prisma));
+
 // Health check
 app.get('/health', (req, res) => {
   res.json({ status: 'ok' });
