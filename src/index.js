@@ -1,9 +1,13 @@
 const express = require('express');
 const { PrismaClient } = require('@prisma/client');
+const updateTodoRouter = require('./routes/updateTodo');
 
 const app = express();
 const prisma = new PrismaClient();
 const PORT = process.env.PORT || 3000;
+
+// Make prisma available to routes via app.locals
+app.locals.prisma = prisma;
 
 // Middleware
 app.use(express.json());
@@ -19,6 +23,9 @@ app.get('/health', (req, res) => {
 // POST /todos - post branch
 // PUT /todos/:id - put branch
 // DELETE /todos/:id - delete branch
+
+// PUT /todos/:id - Update a todo
+app.use(updateTodoRouter);
 
 // Error handling middleware
 app.use((err, req, res, next) => {
