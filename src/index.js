@@ -20,6 +20,10 @@ app.get('/health', (req, res) => {
 // PUT /todos/:id - put branch
 // DELETE /todos/:id - delete branch
 
+// Todo routes
+const todosRouter = require('./routes/todos')(prisma);
+app.use('/todos', todosRouter);
+
 // Error handling middleware
 app.use((err, req, res, next) => {
   console.error(err.stack);
